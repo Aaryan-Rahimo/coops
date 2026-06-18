@@ -1,0 +1,194 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-blue: #074da5;
+  --color-brand-blue-light: #e8f0fb;
+  --color-brand-yellow: #fedb55;
+  --color-brand-yellow-dark: #d4b830;
+  --color-ink: #0a0a0a;
+
+  --font-display: var(--font-barlow-condensed), system-ui, sans-serif;
+  --font-heading: var(--font-barlow), system-ui, sans-serif;
+  --font-body: var(--font-inter), system-ui, sans-serif;
+
+  --radius-card: 12px;
+  --radius-btn: 8px;
+
+  --shadow-card: 0 4px 24px rgba(7, 77, 165, 0.1);
+}
+
+:root {
+  --background: #ffffff;
+  --foreground: #0a0a0a;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Headings default to Barlow */
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-heading);
+}
+
+/* Focus visibility for accessibility */
+:focus-visible {
+  outline: 2px solid var(--color-brand-blue);
+  outline-offset: 2px;
+}
+
+/* Reusable layout helper */
+.container-max {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: 24px;
+}
+
+/* Eyebrow label */
+.eyebrow {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 16px;
+  border-radius: var(--radius-btn);
+  padding: 14px 28px;
+  cursor: pointer;
+  transition:
+    transform 0.15s ease,
+    background-color 0.15s ease,
+    color 0.15s ease,
+    border-color 0.15s ease;
+  text-decoration: none;
+  line-height: 1;
+}
+.btn:active {
+  transform: scale(0.99);
+}
+
+.btn-primary {
+  background: var(--color-brand-yellow);
+  color: var(--color-ink);
+  border: 2px solid var(--color-brand-yellow);
+}
+.btn-primary:hover {
+  background: var(--color-brand-yellow-dark);
+  border-color: var(--color-brand-yellow-dark);
+  transform: scale(1.02);
+}
+
+.btn-outline {
+  background: transparent;
+  border: 2px solid var(--color-brand-blue);
+  color: var(--color-brand-blue);
+}
+.btn-outline:hover {
+  background: var(--color-brand-blue);
+  color: #fff;
+}
+
+.btn-ghost-white {
+  background: transparent;
+  border: 2px solid #fff;
+  color: #fff;
+}
+.btn-ghost-white:hover {
+  background: #fff;
+  color: var(--color-brand-blue);
+}
+
+.btn-blue {
+  background: var(--color-brand-blue);
+  color: #fff;
+  border: 2px solid var(--color-brand-blue);
+}
+.btn-blue:hover {
+  background: #063d83;
+  border-color: #063d83;
+}
+
+/* White-logo helper (turns the blue/black logo white on dark bg) */
+.logo-white {
+  filter: brightness(0) invert(1);
+}
+
+/* Water droplet background pattern */
+.water-pattern {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cpath d='M30 12c-4 6-8 11-8 16a8 8 0 0 0 16 0c0-5-4-10-8-16z' fill='%23ffffff' fill-opacity='0.05'/%3E%3C/svg%3E");
+  background-size: 60px 60px;
+}
+
+/* Lighter droplets for hero slideshow — lets photos show through more */
+.water-pattern-hero {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cpath d='M30 12c-4 6-8 11-8 16a8 8 0 0 0 16 0c0-5-4-10-8-16z' fill='%23ffffff' fill-opacity='0.025'/%3E%3C/svg%3E");
+}
+
+/* Marquee animation for social proof bar */
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+.animate-marquee {
+  animation: marquee 30s linear infinite;
+}
+
+/* Bouncing chevron */
+@keyframes chevron-bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(8px);
+  }
+}
+.animate-chevron {
+  animation: chevron-bounce 1.8s ease-in-out infinite;
+}
+
+/* Hide scrollbars on carousels */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
